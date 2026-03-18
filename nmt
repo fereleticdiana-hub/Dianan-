@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NMT English Prep - Підготовка до ЗНО/НМТ</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --error: #ef4444;
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        [data-theme="light"] {
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float 20s infinite ease-in-out;
+            opacity: 0.3;
+        }
+
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: float 25s infinite ease-in-out reverse;
+            opacity: 0.2;
+            right: -100px;
+            bottom: -100px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Header */
+        header {
+            background: var(--surface);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle, .stats-btn {
+            background: var(--surface);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover, .stats-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 5s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .progress-overview {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            padding: 1.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            min-width: 150px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Sections Grid */
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .section-card {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .section-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+        }
+
+        .section-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .section-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .section-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .topic-tag {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Quiz Container */
+        .quiz-container {
+            display: none;
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-top: 2rem;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .quiz-title {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .quiz-timer {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .question-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .question-text .highlight {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--accent);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option {
+            background: var(--bg);
+            border: 2px solid transparent;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            transform: translateX(10px);
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .option.wrong {
+            border-color: var(--error);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .option.correct .option-letter {
+            background: var(--success);
+        }
+
+        .option.wrong .option-letter {
+            background: var(--error);
+        }
+
+        .explanation {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .quiz-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+            border: 2px solid var(--text-muted);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Results Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: modalPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .result-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-score {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 1rem 0;
+        }
+
+        .result-message {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* Writing Section */
+        .writing-prompt {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+        }
+
+        .writing-textarea {
+            width: 100%;
+            min-height: 300px;
+            background: var(--bg);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            color: var(--text);
+            font-size: 1rem;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        .writing-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .word-count {
+            text-align: right;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Phrases Section */
+        .phrases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .phrase-card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .phrase-category {
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .phrase-list {
+            list-style: none;
+        }
+
+        .phrase-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .phrase-list li:last-child {
+            border-bottom: none;
+        }
+
+        .phrase-en {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .phrase-ua {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .sections-grid { grid-template-columns: 1fr; }
+            .quiz-header { flex-direction: column; text-align: center; }
+        }
+
+        /* Utility Classes */
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.5s ease; }
+
+        /* Checkmark animation */
+        .checkmark {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: block;
+            stroke-width: 2;
+            stroke: #fff;
+            stroke-miterlimit: 10;
+            margin: 10% auto;
+            box-shadow: inset 0px 0px 0px #7ac142;
+            animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+        }
+
+        .checkmark__circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 2;
+            stroke-miterlimit: 10;
+            stroke: #7ac142;
+            fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+
+        .checkmark__check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+
+        @keyframes stroke {
+            100% { stroke-dashoffset: 0; }
+        }
+        @keyframes scale {
+            0%, 100% { transform: none; }
+            50% { transform: scale3d(1.1, 1.1, 1); }
+        }
+        @keyframes fill {
+            100% { box-shadow: inset 0px 0px 0px 30px #7ac142; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <header>
+        <nav>
+            <div class="logo">📚 NMT English</div>
+            <ul class="nav-links">
+                <li><a href="#" class="active" onclick="showHome()">Головна</a></li>
+                <li><a href="#" onclick="showSection('reading')">Reading</a></li>
+                <li><a href="#" onclick="showSection('useofenglish')">Use of English</a></li>
+                <li><a href="#" onclick="showSection('writing')">Writing</a></li>
+                <li><a href="#" onclick="showSection('speaking')">Speaking</a></li>
+            </ul>
+            <div class="controls">
+                <button class="stats-btn" onclick="showStats()">📊 Статистика</button>
+                <button class="theme-toggle" onclick="toggleTheme()">🌓 Тема</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Home Section -->
+        <div id="home-section">
+            <div class="hero">
+                <h1>Підготовка до НМТ з англійської</h1>
+                <p>Інтерактивна платформа для успішної здачі тесту. Практикуй читання, граматику, письмо та мовлення!</p>
+                
+                <div class="progress-overview">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-tests">0</div>
+                        <div class="stat-label">Тестів пройдено</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="avg-score">0%</div>
+                        <div class="stat-label">Середній бал</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="study-streak">🔥</div>
+                        <div class="stat-label">Днів поспіль</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sections-grid">
+                <div class="section-card" onclick="startQuiz('reading')">
+                    <div class="section-icon">📖</div>
+                    <h3 class="section-title">Reading</h3>
+                    <p class="section-desc">Читання та розуміння текстів різних стилів і жанрів</p>
+                    <div class="section-topics">
+                        <span class="topic-tag">Multiple Choice</span>
+                        <span class="topic-tag">True/False</span>
+                        <span class="topic-tag">Matching</span>
+                    </div>
+                </div>
+
+                <div class="section-card" onclick="startQuiz('useofenglish')">
+                    <div class="section-icon">✏️</div>
+                    <h3 class="section-title">Use of English</h3>
+                    <p class="section-desc">Граматика, словотвір та лексика англійської мови</p>
+                    <div class="section-topics">
+                        <span class="topic-tag">Word Formation</span>
+                        <span class="topic-tag">Key Transformations</span>
+                        <span class="topic-tag">Open Cloze</span>
+                    </div>
+                </div>
+
+                <div class="section-card" onclick="showWriting()">
+                    <div class="section-icon">📝</div>
+                    <h3 class="section-title">Writing</h3>
+                    <p class="section-desc">Навички академічного письма: есе, листи, статті</p>
+                    <div class="section-topics">
+                        <span class="topic-tag">Essay</span>
+                        <span class="topic-tag">Letter</span>
+                        <span class="topic-tag">Article</span>
+                    </div>
+                </div>
+
+                <div class="section-card" onclick="showSpeaking()">
+                    <div class="section-icon">🎤</div>
+                    <h3 class="section-title">Speaking</h3>
+                    <p class="section-desc">Розмовні теми та корисні фрази для спілкування</p>
+                    <div class="section-topics">
+                        <span class="topic-tag">Interview</span>
+                        <span class="topic-tag">Discussion</span>
+                        <span class="topic-tag">Description</span>
+                    </div>
+                </div>
+
+                <div class="section-card" onclick="showPhrases()">
+                    <div class="section-icon">💬</div>
+                    <h3 class="section-title">Useful Phrases</h3>
+                    <p class="section-desc">Готові фрази для Writing та Speaking</p>
+                    <div class="section-topics">
+                        <span class="topic-tag">Linkers</span>
+                        <span class="topic-tag">Opinions</span>
+                        <span class="topic-tag">Conclusions</span>
+                    </div>
+                </div>
+
+                <div class="section-card" onclick="startQuiz('mixed')">
+                    <div class="section-icon">🎯</div>
+                    <h3 class="section-title">Full Test</h3>
+                    <p class="section-desc">Повноцінний тест з таймером як на реальному НМТ</p>
+                    <div class="section-topics">
+                        <span class="topic-tag">60 хвилин</span>
+                        <span class="topic-tag">Всі секції</span>
+                        <span class="topic-tag">Реальні умови</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="quiz-container">
+            <div class="quiz-header">
+                <h2 class="quiz-title" id="quiz-title">Reading Test</h2>
+                <div class="quiz-timer" id="timer">60:00</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div id="questions-container"></div>
+            <div class="quiz-controls">
+                <button class="btn btn-secondary" onclick="showHome()">← Назад</button>
+                <button class="btn btn-primary" onclick="checkAnswers()">Перевірити відповіді</button>
+                <button class="btn btn-primary hidden" id="next-btn" onclick="nextQuestion()">Наступне питання →</button>
+            </div>
+        </div>
+
+        <!-- Writing Section -->
+        <div id="writing-section" class="quiz-container hidden">
+            <h2 class="quiz-title">Writing Practice</h2>
+            <div class="writing-prompt" id="writing-prompt"></div>
+            <textarea class="writing-textarea" id="writing-text" placeholder="Почни писати тут..."></textarea>
+            <div class="word-count">Слів: <span id="word-count">0</span></div>
+            <div class="quiz-controls">
+                <button class="btn btn-secondary" onclick="showHome()">← Назад</button>
+                <button class="btn btn-primary" onclick="newWritingPrompt()">Нове завдання</button>
+                <button class="btn btn-primary" onclick="saveWriting()">Зберегти</button>
+            </div>
+        </div>
+
+        <!-- Speaking Section -->
+        <div id="speaking-section" class="quiz-container hidden">
+            <h2 class="quiz-title">Speaking Topics</h2>
+            <div id="speaking-topics"></div>
+            <div class="quiz-controls">
+                <button class="btn btn-secondary" onclick="showHome()">← Назад</button>
+            </div>
+        </div>
+
+        <!-- Phrases Section -->
+        <div id="phrases-section" class="quiz-container hidden">
+            <h2 class="quiz-title">Useful Phrases</h2>
+            <div class="phrases-grid" id="phrases-grid"></div>
+            <div class="quiz-controls">
+                <button class="btn btn-secondary" onclick="showHome()">← Назад</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div class="modal-overlay" id="results-modal">
+        <div class="modal">
+            <div class="result-icon" id="result-icon">🎉</div>
+            <h2>Тест завершено!</h2>
+            <div class="result-score" id="final-score">85%</div>
+            <p class="result-message" id="result-message">Чудовий результат! Продовжуй в тому ж дусі!</p>
+            <button class="btn btn-primary" onclick="closeModal()">Продовжити</button>
+        </div>
+    </div>
+
+    <script>
+        // Data
+        const questions = {
+            reading: [
+                {
+                    text: "Read the text and choose the correct answer:<br><br><em>Climate change is one of the most pressing issues facing our planet today. Scientists have observed rising global temperatures, melting ice caps, and increasingly severe weather patterns. While natural factors contribute to climate variations, the current rapid warming trend is largely attributed to human activities, particularly the burning of fossil fuels...</em><br><br>According to the text, the main cause of current global warming is:",
+                    options: ["Natural climate variations", "Human activities", "Solar radiation", "Ocean currents"],
+                    correct: 1,
+                    explanation: "The text clearly states: 'the current rapid warming trend is largely attributed to human activities'"
+                },
+                {
+                    text: "Choose the correct statement based on the text:<br><br><em>The development of artificial intelligence has transformed numerous industries, from healthcare to transportation. However, experts warn that without proper regulation and ethical guidelines, AI could pose significant risks to privacy and employment...</em>",
+                    options: ["AI has no impact on employment", "AI development requires careful regulation", "AI is only used in healthcare", "All experts support unlimited AI development"],
+                    correct: 1,
+                    explanation: "The text mentions that 'experts warn that without proper regulation... AI could pose significant risks'"
+                },
+                {
+                    text: "What is the writer's attitude towards social media?<br><br><em>While social media platforms have revolutionized communication, enabling instant connection across the globe, they have also been criticized for spreading misinformation and creating echo chambers where users only encounter views similar to their own...</em>",
+                    options: ["Entirely positive", "Entirely negative", "Balanced/objective", "Indifferent"],
+                    correct: 2,
+                    explanation: "The writer presents both benefits ('revolutionized communication') and drawbacks ('spreading misinformation'), showing a balanced view"
+                }
+            ],
+            useofenglish: [
+                {
+                    type: "word-formation",
+                    text: "Complete the sentence with the correct form of the word in brackets:<br><br>The ___________ (discover) of penicillin revolutionized modern medicine.",
+                    options: ["discovery", "discovering", "discovered", "discover"],
+                    correct: 0,
+                    explanation: "We need a noun here. 'Discovery' is the noun form of 'discover'"
+                },
+                {
+                    type: "grammar",
+                    text: "Choose the correct option:<br><br>By the time we arrived, the movie ___________.",
+                    options: ["already started", "has already started", "had already started", "was already starting"],
+                    correct: 2,
+                    explanation: "Past Perfect (had started) is used for an action completed before another past action"
+                },
+                {
+                    type: "transformation",
+                    text: "Complete the second sentence so that it has a similar meaning to the first sentence, using the word given:<br><br>It's a pity I didn't study harder for the exam.<br>WISH<br>I ___________ harder for the exam.",
+                    options: ["wish I studied", "wish I had studied", "wished I studied", "wish I have studied"],
+                    correct: 1,
+                    explanation: "Wish + Past Perfect is used to express regret about past situations"
+                },
+                {
+                    text: "Choose the correct phrasal verb:<br><br>We need to ___________ (consider) all the options before making a decision.",
+                    options: ["look after", "look for", "look into", "look up"],
+                    correct: 2,
+                    explanation: "'Look into' means to investigate or consider something carefully"
+                }
+            ],
+            mixed: [
+                {
+                    text: "Read the text and answer the question:<br><br><em>Space exploration has always captured human imagination. From the first moon landing to plans for Mars colonization, we continue to push the boundaries of what's possible...</em><br><br>What is the main idea of the text?",
+                    options: ["Space exploration is too expensive", "Humans have always been interested in space", "Mars colonization is impossible", "Space travel is dangerous"],
+                    correct: 1,
+                    explanation: "The text emphasizes how space exploration has 'captured human imagination' throughout history"
+                },
+                {
+                    text: "Complete the sentence:<br><br>If I ___________ (know) about the meeting, I would have attended.",
+                    options: ["knew", "had known", "know", "would know"],
+                    correct: 1,
+                    explanation: "Third conditional: If + Past Perfect, would have + past participle"
+                }
+            ]
+        };
+
+        const writingPrompts = [
+            {
+                type: "Essay",
+                title: "For and Against Essay",
+                prompt: "Write an essay (200-250 words) discussing the advantages and disadvantages of remote work. Include: introduction, arguments for, arguments against, and conclusion with your opinion.",
+                tips: ["Use linking words: however, moreover, on the other hand", "Include specific examples", "Maintain formal register"]
+            },
+            {
+                type: "Letter",
+                title: "Formal Letter of Complaint",
+                prompt: "You recently purchased a defective product from an online store. Write a formal letter (150-200 words) to the company complaining about the issue and requesting a refund or replacement.",
+                tips: ["Use formal salutations (Dear Sir/Madam)", "State the purpose clearly in opening", "Use polite but firm language"]
+            },
+            {
+                type: "Article",
+                title: "Magazine Article",
+                prompt: "Write an article (200-250 words) for a school magazine about the importance of learning foreign languages in the modern world. Include an engaging title.",
+                tips: ["Catchy title needed", "Semi-formal to informal style", "Rhetorical questions work well"]
+            }
+        ];
+
+        const speakingTopics = [
+            {
+                category: "Personal Information",
+                questions: ["Tell me about your hometown", "What do you enjoy doing in your free time?", "Describe your best friend"]
+            },
+            {
+                category: "Education",
+                questions: ["What is your favorite subject and why?", "Describe your ideal school", "How has education changed in recent years?"]
+            },
+            {
+                category: "Technology",
+                questions: ["How has technology changed your life?", "Do you think we depend too much on technology?", "What will the future of technology look like?"]
+            },
+            {
+                category: "Environment",
+                questions: ["What environmental problems concern you most?", "What can individuals do to protect the environment?", "Should governments ban plastic bags?"]
+            }
+        ];
+
+        const usefulPhrases = [
+            {
+                category: "Giving Opinions",
+                phrases: [
+                    {en: "In my opinion/view...", ua: "На мою думку..."},
+                    {en: "I believe that...", ua: "Я вважаю, що..."},
+                    {en: "From my perspective...", ua: "З моєї точки зору..."},
+                    {en: "It seems to me that...", ua: "Мені здається, що..."},
+                    {en: "I am convinced that...", ua: "Я переконаний, що..."}
+                ]
+            },
+            {
+                category: "Adding Information",
+                phrases: [
+                    {en: "Moreover/Furthermore...", ua: "Більш того..."},
+                    {en: "In addition...", ua: "Крім того..."},
+                    {en: "What is more...", ua: "Що більше..."},
+                    {en: "Besides...", ua: "Крім того..."},
+                    {en: "Another point is...", ua: "Інший момент..."}
+                ]
+            },
+            {
+                category: "Contrasting",
+                phrases: [
+                    {en: "However/Nevertheless...", ua: "Однак..."},
+                    {en: "On the other hand...", ua: "З іншого боку..."},
+                    {en: "In contrast...", ua: "На противагу..."},
+                    {en: "Although/Though...", ua: "Хоча..."},
+                    {en: "Despite/In spite of...", ua: "Незважаючи на..."}
+                ]
+            },
+            {
+                category: "Concluding",
+                phrases: [
+                    {en: "In conclusion...", ua: "Висновок..."},
+                    {en: "To sum up...", ua: "Підсумовуючи..."},
+                    {en: "All in all...", ua: "Загалом..."},
+                    {en: "Taking everything into account...", ua: "Враховуючи все..."},
+                    {en: "On balance...", ua: "Загалом узявши..."}
+                ]
+            }
+        ];
+
+        // State
+        let currentQuiz = [];
+        let currentQuestion = 0;
+        let score = 0;
+        let timer = null;
+        let timeLeft = 3600; // 60 minutes for full test
+        let userAnswers = [];
+        let stats = JSON.parse(localStorage.getItem('nmt_stats')) || {
+            testsCompleted: 0,
+            totalScore: 0,
+            lastStudy: null,
+            streak: 0
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStats();
+            initTheme();
+            
+            // Word count for writing
+            document.getElementById('writing-text').addEventListener('input', function() {
+                const words = this.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+                document.getElementById('word-count').textContent = words;
+            });
+        });
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        }
+
+        function updateStats() {
+            document.getElementById('total-tests').textContent = stats.testsCompleted;
+            const avg = stats.testsCompleted > 0 ? Math.round(stats.totalScore / stats.testsCompleted) : 0;
+            document.getElementById('avg-score').textContent = avg + '%';
+            
+            // Check streak
+            const today = new Date().toDateString();
+            const lastStudy = stats.lastStudy;
+            
+            if (lastStudy) {
+                const lastDate = new Date(lastStudy);
+                const diffDays = Math.floor((new Date() - lastDate) / (1000 * 60 * 60 * 24));
+                if (diffDays === 1) {
+                    document.getElementById('study-streak').textContent = '🔥 ' + (stats.streak + 1);
+                } else if (diffDays === 0) {
+                    document.getElementById('study-streak').textContent = '🔥 ' + stats.streak;
+                } else {
+                    document.getElementById('study-streak').textContent = '🔥 0';
+                }
+            }
+        }
+
+        function showHome() {
+            document.getElementById('home-section').style.display = 'block';
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('writing-section').classList.add('hidden');
+            document.getElementById('speaking-section').classList.add('hidden');
+            document.getElementById('phrases-section').classList.add('hidden');
+            stopTimer();
+        }
+
+        function showSection(section) {
+            if (section === 'reading' || section === 'useofenglish') {
+                startQuiz(section);
+            } else if (section === 'writing') {
+                showWriting();
+            } else if (section === 'speaking') {
+                showSpeaking();
+            }
+        }
+
+        function startQuiz(type) {
+            currentQuiz = questions[type] || questions.mixed;
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = new Array(currentQuiz.length).fill(null);
+            
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            document.getElementById('quiz-title').textContent = type === 'mixed' ? 'Full NMT Test' : type.charAt(0).toUpperCase() + type.slice(1) + ' Test';
+            
+            if (type === 'mixed') {
+                timeLeft = 3600;
+                startTimer();
+            } else {
+                document.getElementById('timer').style.display = 'none';
+            }
+            
+            renderQuestion();
+        }
+
+        function startTimer() {
+            updateTimerDisplay();
+            timer = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timer) {
+                clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function renderQuestion() {
+            const q = currentQuiz[currentQuestion];
+            const progress = ((currentQuestion + 1) / currentQuiz.length) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+            
+            let html = `
+                <div class="question-card">
+                    <div class="question-text">${q.text}</div>
+                    <div class="options">
+            `;
+            
+            q.options.forEach((opt, idx) => {
+                const selected = userAnswers[currentQuestion] === idx ? 'selected' : '';
+                html += `
+                    <div class="option ${selected}" onclick="selectOption(${idx})">
+                        <div class="option-letter">${String.fromCharCode(65 + idx)}</div>
+                        <div>${opt}</div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                    </div>
+                    <div class="explanation" id="explanation-${currentQuestion}">
+                        <strong>Explanation:</strong> ${q.explanation}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('questions-container').innerHTML = html;
+            
+            // Show explanation if already answered
+            if (userAnswers[currentQuestion] !== null) {
+                showExplanation();
+            }
+        }
+
+        function selectOption(idx) {
+            if (userAnswers[currentQuestion] !== null) return; // Already answered
+            
+            userAnswers[currentQuestion] = idx;
+            
+            // Visual feedback
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                opt.classList.remove('selected');
+                if (i === idx) {
+                    opt.classList.add('selected');
+                }
+                if (i === currentQuiz[currentQuestion].correct) {
+                    opt.classList.add('correct');
+                } else if (i === idx && i !== currentQuiz[currentQuestion].correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+            
+            showExplanation();
+            
+            // Update score
+            if (idx === currentQuiz[currentQuestion].correct) {
+                score++;
+            }
+        }
+
+        function showExplanation() {
+            document.getElementById(`explanation-${currentQuestion}`).style.display = 'block';
+        }
+
+        function checkAnswers() {
+            if (userAnswers[currentQuestion] === null) {
+                alert('Please select an answer first!');
+                return;
+            }
+            
+            if (currentQuestion < currentQuiz.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            stopTimer();
+            
+            const percentage = Math.round((score / currentQuiz.length) * 100);
+            
+            // Update stats
+            stats.testsCompleted++;
+            stats.totalScore += percentage;
+            stats.lastStudy = new Date().toISOString();
+            
+            // Update streak
+            const today = new Date().toDateString();
+            const lastStudy = stats.lastStudy ? new Date(stats.lastStudy).toDateString() : null;
+            if (lastStudy) {
+                const lastDate = new Date(lastStudy);
+                const diffDays = Math.floor((new Date() - lastDate) / (1000 * 60 * 60 * 24));
+                if (diffDays === 1) {
+                    stats.streak++;
+                } else if (diffDays > 1) {
+                    stats.streak = 1;
+                }
+            } else {
+                stats.streak = 1;
+            }
+            
+            localStorage.setItem('nmt_stats', JSON.stringify(stats));
+            updateStats();
+            
+            // Show results
+            document.getElementById('final-score').textContent = percentage + '%';
+            
+            let message = '';
+            let icon = '';
+            if (percentage >= 90) {
+                message = 'Outstanding! You are fully prepared for NMT! 🌟';
+                icon = '🏆';
+            } else if (percentage >= 70) {
+                message = 'Great job! Keep practicing to reach perfection! 💪';
+                icon = '🎉';
+            } else if (percentage >= 50) {
+                message = 'Good effort! Review the explanations and try again! 📚';
+                icon = '👍';
+            } else {
+                message = 'Keep practicing! Check the study materials and try again! 🎯';
+                icon = '💪';
+            }
+            
+            document.getElementById('result-message').textContent = message;
+            document.getElementById('result-icon').textContent = icon;
+            document.getElementById('results-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('results-modal').style.display = 'none';
+            showHome();
+        }
+
+        function showWriting() {
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('writing-section').classList.remove('hidden');
+            newWritingPrompt();
+        }
+
+        function newWritingPrompt() {
+            const prompt = writingPrompts[Math.floor(Math.random() * writingPrompts.length)];
+            document.getElementById('writing-prompt').innerHTML = `
+                <h3>${prompt.type}: ${prompt.title}</h3>
+                <p>${prompt.prompt}</p>
+                <div style="margin-top: 1rem; color: var(--accent);">
+                    <strong>Tips:</strong>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        ${prompt.tips.map(t => `<li>${t}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            document.getElementById('writing-text').value = '';
+            document.getElementById('word-count').textContent = '0';
+        }
+
+        function saveWriting() {
+            const text = document.getElementById('writing-text').value;
+            if (!text.trim()) {
+                alert('Please write something first!');
+                return;
+            }
+            
+            const blob = new Blob([text], {type: 'text/plain'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'nmt-writing-' + new Date().toISOString().slice(0,10) + '.txt';
+            a.click();
+            
+            alert('Your writing has been saved!');
+        }
+
+        function showSpeaking() {
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('speaking-section').classList.remove('hidden');
+            
+            const html = speakingTopics.map(topic => `
+                <div class="question-card">
+                    <div class="phrase-category">${topic.category}</div>
+                    <ul class="phrase-list">
+                        ${topic.questions.map(q => `
+                            <li style="padding: 1rem; background: rgba(255,255,255,0.05); margin-bottom: 0.5rem; border-radius: 8px;">
+                                ${q}
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `).join('');
+            
+            document.getElementById('speaking-topics').innerHTML = html;
+        }
+
+        function showPhrases() {
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('phrases-section').classList.remove('hidden');
+            
+            const html = usefulPhrases.map(cat => `
+                <div class="phrase-card">
+                    <div class="phrase-category">${cat.category}</div>
+                    <ul class="phrase-list">
+                        ${cat.phrases.map(p => `
+                            <li>
+                                <span class="phrase-en">${p.en}</span>
+                                <span class="phrase-ua">${p.ua}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `).join('');
+            
+            document.getElementById('phrases-grid').innerHTML = html;
+        }
+
+        function showStats() {
+            const avg = stats.testsCompleted > 0 ? Math.round(stats.totalScore / stats.testsCompleted) : 0;
+            alert(`
+📊 Твоя статистика підготовки:
+
+✅ Пройдено тестів: ${stats.testsCompleted}
+📈 Середній бал: ${avg}%
+🔥 Серія днів: ${stats.streak}
+
+Продовжуй практикуватися щодня для найкращих результатів на НМТ!
+            `);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('quiz-container').style.display === 'block') {
+                if (e.key >= '1' && e.key <= '4') {
+                    selectOption(parseInt(e.key) - 1);
+                } else if (e.key === 'Enter') {
+                    checkAnswers();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
